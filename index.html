@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAUTILUS - Librería Virtual de Ciencia Ficción</title>
+  <!-- Google Fonts (Playfair Display & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Header (Nautilus Navigation Layout) -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-top">
+        <div class="logo" id="logo-btn">
+          <div class="logo-icon-container">
+            <!-- Nautilus compass / shell icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px; margin-right: 4px;">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M16.2 7.8l-2 5.6-5.6 2 2-5.6 5.6-2z"></path>
+            </svg>
+          </div>
+          <div>
+            <span class="logo-accent">NAUTILUS</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="cart-trigger" id="cart-btn" aria-label="Ver carrito">
+            <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>Carrito</span>
+            <span class="cart-badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nautilus-nav-tabs">
+        <span class="nav-tab active" id="nav-tienda-btn">Catálogo</span>
+        <span class="nav-tab" id="nav-biblioteca-btn">Biblioteca</span>
+        <span class="nav-tab" id="nav-nosotros-btn">Nosotros</span>
+        <span class="nav-tab">Soporte</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subheader Store Category Bar -->
+  <nav class="store-subheader-bar">
+    <div class="subheader-container">
+      <div class="store-tabs">
+        <button class="store-tab-btn active filter-btn" data-category="all">Todos</button>
+        <button class="store-tab-btn filter-btn" data-category="space_opera">Space Opera</button>
+        <button class="store-tab-btn filter-btn" data-category="cyberpunk">Cyberpunk</button>
+        <button class="store-tab-btn filter-btn" data-category="dystopia">Distopía</button>
+        <button class="store-tab-btn filter-btn" data-category="time_travel">Viajes en el Tiempo</button>
+        <button class="store-tab-btn filter-btn" data-category="hard_scifi">Hard Sci-Fi</button>
+      </div>
+
+      <div class="store-search-bar">
+        <input type="text" id="search-input" placeholder="buscar títulos...">
+        <svg class="store-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section: Featured Editorial Spotlight -->
+  <section class="hero-section" id="hero-section">
+    <div class="hero-showcase" id="hero-showcase-container">
+      <!-- Generated dynamically in JS -->
+    </div>
+  </section>
+
+  <!-- Main Store Layout -->
+  <main class="main-content">
+    
+    <!-- Controls (Sorting & Info) -->
+    <section class="controls-bar">
+      <div class="catalog-info">
+        <p id="books-counter">Colección curada de clásicos y obras maestras</p>
+      </div>
+
+      <div class="sorting-container">
+        <label for="sort-select">Ordenar por:</label>
+        <div class="select-wrapper">
+          <select id="sort-select">
+            <option value="default">Relevancia</option>
+            <option value="rating-desc">Valoración de lectores</option>
+            <option value="price-asc">Precio: de menor a mayor</option>
+            <option value="price-desc">Precio: de mayor a menor</option>
+            <option value="year-desc">Año de publicación (Recientes)</option>
+            <option value="year-asc">Año de publicación (Clásicos)</option>
+          </select>
+          <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Books Grid (Store Catalog) -->
+    <section class="books-grid-container">
+      <div class="books-grid" id="books-grid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+      <div class="load-more-container">
+        <button id="load-more-btn" class="btn btn-secondary">Cargar más obras</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 Nautilus Books. Un espacio dedicado a la literatura especulativa de excelencia. Las portadas y marcas comerciales pertenecen a sus respectivos autores.</p>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Términos de Servicio</a>
+        <a href="#" class="footer-link">Política de Envíos</a>
+        <a href="#" class="footer-link">Contacto</a>
+        <a href="#" class="footer-link">Soporte Tecnológico</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer (Right Side) -->
+  <div class="drawer-overlay" id="cart-drawer-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h2>Mi Selección</h2>
+      <button class="close-btn" id="close-cart-btn" aria-label="Cerrar carro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Cart items rendered dynamically -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="cart-summary">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-line">
+          <span>Envío digital</span>
+          <span class="free-text" style="color: var(--gold-primary);">Bonificado</span>
+        </div>
+        <div class="summary-line total-line">
+          <span>Importe total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block btn-large" id="checkout-btn" disabled>Adquirir Selección</button>
+    </div>
+  </aside>
+
+  <!-- Book Detail Modal -->
+  <div class="modal-overlay" id="detail-modal-overlay">
+    <div class="modal-container detail-modal">
+      <div class="detail-modal-header">
+        <h2 id="detail-title">Nombre del Libro</h2>
+        <button class="close-btn modal-close" id="close-detail-btn" aria-label="Cerrar detalles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="detail-modal-body">
+        <div class="detail-modal-grid">
+          
+          <!-- Left: Cover Image -->
+          <div class="detail-cover-container">
+            <div class="detail-cover" id="detail-cover-img">
+              <div class="detail-cover-text" style="display: none;">
+                <h3 id="detail-cover-title">TITLE</h3>
+                <p id="detail-cover-author">Author</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Details & Metadata -->
+          <div class="detail-info-container">
+            <span class="detail-category" id="detail-category">CATEGORÍA</span>
+            
+            <div class="detail-meta-table">
+              <span class="detail-meta-label">Autor:</span>
+              <span class="detail-meta-value highlight-blue" id="detail-author">Autor del Libro</span>
+              
+              <span class="detail-meta-label">Publicación:</span>
+              <span class="detail-meta-value" id="detail-year">Año</span>
+              
+              <span class="detail-meta-label">Editorial:</span>
+              <span class="detail-meta-value" id="detail-publisher">Nautilus Books</span>
+              
+              <span class="detail-meta-label">Valoración:</span>
+              <span class="detail-meta-value highlight-blue" id="detail-reviews-summary">Muy recomendada</span>
+            </div>
+
+            <div class="detail-description">
+              <h3>Sinopsis de la obra</h3>
+              <p id="detail-desc-text">Sinopsis larga del libro de ciencia ficción.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Buy panel bar -->
+        <div class="detail-buy-panel">
+          <h3>Adquirir copia digital de <span id="detail-buy-title">Título del Libro</span></h3>
+          <div class="detail-buy-actions">
+            <span class="detail-buy-price" id="detail-price">$14.99</span>
+            <button class="btn btn-primary" id="detail-add-btn">Añadir al carrito</button>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div style="height: 1px; background: var(--border-slate); margin: 35px 0;"></div>
+
+        <!-- Nautilus Reviews Section -->
+        <div class="detail-comments-section">
+          <h3>Reseñas e Impresiones de los Lectores</h3>
+          
+          <!-- Write Review Form -->
+          <form class="comment-form" id="comment-form">
+            <h4>¿Recomiendas esta lectura?</h4>
+            
+            <div class="form-row">
+              <input type="text" id="comment-name" placeholder="Tu nombre o pseudónimo" required>
+              
+              <!-- recommend picker -->
+              <div class="steam-recommend-picker" id="recommend-picker">
+                <button type="button" class="recommend-btn selected" data-recommend="yes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                  </svg>
+                  La recomiendo
+                </button>
+                <button type="button" class="recommend-btn" data-recommend="no">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"></path>
+                  </svg>
+                  No la recomiendo
+                </button>
+              </div>
+            </div>
+
+            <textarea id="comment-text" rows="4" placeholder="Escribe tu reseña o comentario crítico sobre la obra..." required></textarea>
+            <button type="submit" class="btn btn-secondary">Publicar reseña</button>
+          </form>
+
+          <!-- Reviews Feed -->
+          <div class="comments-feed" id="comments-feed">
+            <!-- Dynamic comments rendered in JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout / Payment Modal -->
+  <div class="modal-overlay" id="checkout-modal-overlay">
+    <div class="modal-container checkout-modal">
+      <div class="detail-modal-header">
+        <h2>Pasarela de Pago Segura</h2>
+        <button class="close-btn modal-close" id="close-checkout-btn" aria-label="Cerrar pago">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="checkout-grid" id="checkout-grid-flow">
+        
+        <!-- Payment details form -->
+        <div class="payment-form-section">
+          <h2>Información de Facturación</h2>
+          <p class="section-subtitle">Introduce los detalles de tu tarjeta bancaria para autorizar la orden</p>
+          
+          <!-- Credit card visual preview -->
+          <div class="card-display">
+            <div class="card-chip"></div>
+            <div class="card-number-display" id="card-num-preview">•••• •••• •••• ••••</div>
+            <div class="card-info-row">
+              <div class="card-holder-display">
+                <span class="label">Titular</span>
+                <div class="value" id="card-name-preview">NOMBRE DEL TITULAR</div>
+              </div>
+              <div class="card-expiry-display">
+                <span class="label">Vence</span>
+                <div class="value" id="card-exp-preview">MM/AA</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Billing Info Form -->
+          <form class="checkout-form" id="checkout-form">
+            <div class="form-group">
+              <label for="card-number">Número de tarjeta de crédito</label>
+              <input type="text" id="card-number" placeholder="4111 2222 3333 4444" maxlength="19" required>
+            </div>
+            <div class="form-group">
+              <label for="card-holder">Nombre tal como figura en la tarjeta</label>
+              <input type="text" id="card-holder" placeholder="Ej. Julio Verne" required>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="card-expiry">Fecha de caducidad</label>
+                <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required>
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">Código de seguridad (CVV)</label>
+                <input type="password" id="card-cvv" placeholder="•••" maxlength="4" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-large" id="pay-submit-btn">
+              Completar Adquisición <span id="checkout-pay-total">$0.00</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Order summary sidebar -->
+        <div class="order-summary-section">
+          <h3>Resumen del Pedido</h3>
+          <div class="summary-items" id="checkout-items-list">
+            <!-- Rendered in JS -->
+          </div>
+          <div class="summary-totals">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Envío digital</span>
+              <span class="free-text" style="color: var(--gold-primary);">Sin Cargo</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total facturado</span>
+              <span id="checkout-total">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Success Receipt Screen (Nautilus Digital Invoice) -->
+      <div class="success-screen hidden" id="success-screen">
+        <div class="success-icon-container">
+          <svg class="success-checkmark" viewBox="0 0 52 52">
+            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+          </svg>
+        </div>
+        <h2>¡Adquisición Completada!</h2>
+        <p class="success-text">La transacción se ha procesado con éxito en los servidores de Nautilus. Las copias digitales ya se encuentran disponibles en tu biblioteca virtual.</p>
+        
+        <!-- Invoice card -->
+        <div class="digital-receipt">
+          <h3>Comprobante Nautilus Digital</h3>
+          <div class="receipt-row">
+            <span class="label">ID de Transacción:</span>
+            <span class="value" id="receipt-tx-id">NAU-TX-984271928</span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Fecha y Hora:</span>
+            <span class="value" id="receipt-date">2026-07-02 10:45</span>
+          </div>
+          <div class="receipt-row">
+            <span class="label">Método de Pago:</span>
+            <span class="value" id="receipt-payment">Visa terminada en 4444</span>
+          </div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-row total">
+            <span class="label">Total Facturado:</span>
+            <span class="value" id="receipt-total">$0.00</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="success-done-btn">Volver al catálogo</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Library Section (Biblioteca) -->
+  <div class="modal-overlay" id="library-modal-overlay">
+    <div class="modal-container detail-modal" style="max-width: 800px;">
+      <div class="detail-modal-header">
+        <h2>Mi Biblioteca Nautilus</h2>
+        <button class="close-btn modal-close" id="close-library-btn" aria-label="Cerrar biblioteca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="detail-modal-body" style="background: var(--bg-deep); min-height: 400px; padding: 30px;">
+        <div class="library-empty" id="library-empty-view">
+          <p style="text-align: center; color: var(--text-secondary); font-size: 14px; margin-top: 120px;">
+            Aún no has adquirido ninguna obra digital en Nautilus. Explora el catálogo e inicia tu colección.
+          </p>
+        </div>
+        <div class="books-grid" id="library-books-grid" style="display: none;">
+          <!-- Purchased books listed here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section Modal (Nosotros) -->
+  <div class="modal-overlay" id="about-modal-overlay">
+    <div class="modal-container detail-modal" style="max-width: 600px;">
+      <div class="detail-modal-header">
+        <h2>Sobre Nautilus</h2>
+        <button class="close-btn modal-close" id="close-about-btn" aria-label="Cerrar sobre nosotros">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="detail-modal-body" style="background: var(--bg-deep); padding: 30px; font-size: 14px; line-height: 1.8;">
+        <p style="margin-bottom: 16px; font-family: var(--font-display); font-size: 18px; color: var(--gold-primary); text-align: center;">"Mobilis in mobili"</p>
+        <p style="margin-bottom: 16px; color: var(--text-primary);">
+          Inspirada en el legendario navío de Julio Verne, **Nautilus** es una librería virtual consagrada de forma exclusiva a albergar los pilares históricos y contemporáneos de la ciencia ficción y la literatura especulativa.
+        </p>
+        <p style="margin-bottom: 16px;">
+          Nuestra misión es ofrecer un santuario digital sobrio, elegante y de altísima fidelidad visual para lectores apasionados del género. Aquí encontrarás historias que trascienden el tiempo y exploran las fronteras del conocimiento humano.
+        </p>
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-primary" id="about-close-done-btn">Ingresar al salón de lectura</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script links -->
+  <script src="./books-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
