@@ -1,18 +1,15 @@
-/**
- * NAUTILUS - Librería Virtual de Ciencia Ficción
- * Lógica Principal
- */
+
 
 document.addEventListener('DOMContentLoaded', () => {
-  // State variables
+  
   let filteredBooks = [...BOOKS_DATA];
   let currentPage = 1;
   const itemsPerPage = 24;
   let cart = [];
   let activeDetailBook = null;
-  let selectedRecommendation = 'yes'; // 'yes' or 'no'
+  let selectedRecommendation = 'yes'; 
 
-  // DOM Elements
+  
   const booksGrid = document.getElementById('books-grid');
   const loadMoreBtn = document.getElementById('load-more-btn');
   const searchInput = document.getElementById('search-input');
@@ -21,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const booksCounter = document.getElementById('books-counter');
   const heroShowcaseContainer = document.getElementById('hero-showcase-container');
   
-  // Cart DOM Elements
+  
   const cartBtn = document.getElementById('cart-btn');
   const cartDrawer = document.getElementById('cart-drawer');
   const cartDrawerOverlay = document.getElementById('cart-drawer-overlay');
@@ -32,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cartTotal = document.getElementById('cart-total');
   const checkoutBtn = document.getElementById('checkout-btn');
 
-  // Book Detail Modal DOM Elements
+  
   const detailModalOverlay = document.getElementById('detail-modal-overlay');
   const closeDetailBtn = document.getElementById('close-detail-btn');
   const detailCoverImg = document.getElementById('detail-cover-img');
@@ -48,14 +45,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const detailBuyTitle = document.getElementById('detail-buy-title');
   const detailReviewsSummary = document.getElementById('detail-reviews-summary');
   
-  // Comments/Reviews DOM Elements
+  
   const commentForm = document.getElementById('comment-form');
   const commentName = document.getElementById('comment-name');
   const commentText = document.getElementById('comment-text');
   const recommendPicker = document.getElementById('recommend-picker');
   const commentsFeed = document.getElementById('comments-feed');
 
-  // Checkout Modal DOM Elements
+  
   const checkoutModalOverlay = document.getElementById('checkout-modal-overlay');
   const closeCheckoutBtn = document.getElementById('close-checkout-btn');
   const checkoutForm = document.getElementById('checkout-form');
@@ -68,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const successScreen = document.getElementById('success-screen');
   const successDoneBtn = document.getElementById('success-done-btn');
 
-  // Interactive Card Form inputs
+  
   const cardNumberInput = document.getElementById('card-number');
   const cardHolderInput = document.getElementById('card-holder');
   const cardExpiryInput = document.getElementById('card-expiry');
@@ -77,13 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const cardNamePreview = document.getElementById('card-name-preview');
   const cardExpPreview = document.getElementById('card-exp-preview');
 
-  // Receipt Elements
+  
   const receiptTxId = document.getElementById('receipt-tx-id');
   const receiptDate = document.getElementById('receipt-date');
   const receiptPayment = document.getElementById('receipt-payment');
   const receiptTotal = document.getElementById('receipt-total');
 
-  // Library Modal Elements
+  
   const libraryModalOverlay = document.getElementById('library-modal-overlay');
   const closeLibraryBtn = document.getElementById('close-library-btn');
   const libraryEmptyView = document.getElementById('library-empty-view');
@@ -91,13 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const navBibliotecaBtn = document.getElementById('nav-biblioteca-btn');
   const navTiendaBtn = document.getElementById('nav-tienda-btn');
 
-  // About Modal Elements
+  
   const aboutModalOverlay = document.getElementById('about-modal-overlay');
   const navNosotrosBtn = document.getElementById('nav-nosotros-btn');
   const closeAboutBtn = document.getElementById('close-about-btn');
   const aboutCloseDoneBtn = document.getElementById('about-close-done-btn');
 
-  // Default Mock Reviews Database (Recommended / Not Recommended)
+  
   const defaultComments = {
     cyberpunk: [
       { name: "Hacker_Silice", recommend: "yes", text: "Espectacular. Sentó las bases literarias del género de forma magistral. La prosa es densa y de alta calidad literaria. Una lectura imprescindible para comprender la relación entre tecnología y transhumanismo.", date: "Reseñado el: 12 de junio" },
@@ -121,14 +118,14 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
 
-  // --- Initial Operations ---
+  
   loadCartFromStorage();
   applyFiltersAndSearch();
   renderHeroShowcase();
 
-  // --- Functions ---
+  
 
-  // Convert ratings to Nautilus-style literary tags
+  
   function getReviewStatus(rating) {
     if (rating >= 4.8) {
       return { text: "Obra maestra indispensable", class: "positive" };
@@ -141,9 +138,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Nautilus discount calculation helper
+  
   function getBookDiscount(book) {
-    // We add slight discount opportunities for specific books to feel active
+    
     const hasDiscount = (book.id % 3 === 0);
     const discountPct = hasDiscount ? [10, 15, 20, 30][book.id % 4] : 0;
     const finalPrice = book.price;
@@ -157,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  // Render hero featured showcase (Dune by default, or the top book in category)
+  
   function renderHeroShowcase() {
     const featuredBook = BOOKS_DATA.find(b => b.id === 1) || filteredBooks[0];
     if (!featuredBook) {
@@ -198,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Render books to the catalog grid
+  
   function renderCatalog(append = false) {
     if (!append) {
       booksGrid.innerHTML = '';
@@ -279,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
     booksCounter.textContent = `Mostrando ${filteredBooks.length} de 100 obras`;
   }
 
-  // Filter & Search Logic
+  
   function applyFiltersAndSearch() {
     const query = searchInput.value.toLowerCase().trim();
     const activeCategoryBtn = document.querySelector('.store-tab-btn.active');
@@ -296,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return matchesCategory && matchesSearch;
     });
 
-    // Sort
+    
     if (sortBy === 'rating-desc') {
       filteredBooks.sort((a, b) => b.rating - a.rating);
     } else if (sortBy === 'price-asc') {
@@ -326,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return map[cat] || cat;
   }
 
-  // --- Cart Management Functions ---
+  
 
   function addToCart(book) {
     const existing = cart.find(item => item.id === book.id);
@@ -455,12 +452,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 10);
   }
 
-  // --- Modal Detail Engine ---
+  
 
   function openDetailModal(book) {
     activeDetailBook = book;
     
-    // Fill cover details
+    
     const coverUrl = book.coverUrl || `./assets/${book.category}.png`;
     const isFallback = coverUrl.includes('assets/');
     detailCoverImg.style.backgroundImage = `url('${coverUrl}')`;
@@ -481,7 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
       detailCoverAuthor.style.display = 'none';
     }
     
-    // Fill text info
+    
     detailCategory.textContent = formatCategoryName(book.category).toUpperCase();
     detailTitle.textContent = book.title;
     detailBuyTitle.textContent = book.title;
@@ -495,13 +492,13 @@ document.addEventListener('DOMContentLoaded', () => {
     detailPrice.textContent = `$${book.price.toFixed(2)}`;
     detailDescText.textContent = book.description;
 
-    // Comments render
+    
     renderComments(book.id, book.category);
 
-    // Setup recommendation toggle reset
+    
     setRecommendationValue('yes');
 
-    // Modal display toggle
+    
     detailModalOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
@@ -512,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
     activeDetailBook = null;
   }
 
-  // --- Comments Storage System ---
+  
 
   function getBookComments(bookId, category) {
     const stored = localStorage.getItem(`nebula_comments_${bookId}`);
@@ -580,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Thumbs recommend buttons listener
+  
   recommendPicker.querySelectorAll('.recommend-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const val = btn.getAttribute('data-recommend');
@@ -588,7 +585,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Handle Comment Submission
+  
   commentForm.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!activeDetailBook) return;
@@ -609,7 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     localStorage.setItem(`nebula_comments_${activeDetailBook.id}`, JSON.stringify(currentComments));
 
-    // Dynamic rating adjustment based on recommendation ratio
+    
     const positiveReviews = currentComments.filter(c => c.recommend !== 'no').length;
     const totalReviews = currentComments.length;
     const ratingScale = 3 + (positiveReviews / totalReviews) * 2;
@@ -618,19 +615,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const origBook = BOOKS_DATA.find(b => b.id === activeDetailBook.id);
     if (origBook) origBook.rating = ratingScale;
 
-    // Refresh modal displays
+    
     const reviewStatus = getReviewStatus(ratingScale);
     detailReviewsSummary.textContent = `${reviewStatus.text} (${ratingScale.toFixed(1)} de 5)`;
     detailReviewsSummary.className = `detail-meta-value highlight-blue ${reviewStatus.class}`;
     
     renderComments(activeDetailBook.id, activeDetailBook.category);
 
-    // Reset Form
+    
     commentName.value = '';
     commentText.value = '';
     setRecommendationValue('yes');
 
-    // Refresh grid card rating
+    
     const cardEl = document.querySelector(`.book-card[data-id="${activeDetailBook.id}"]`);
     if (cardEl) {
       const rateLabel = cardEl.querySelector('.meta-rating');
@@ -643,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast("¡Tu reseña ha sido publicada en Nautilus!");
   });
 
-  // --- Checkout System & Payment Gateway ---
+  
 
   function openCheckout() {
     if (cart.length === 0) return;
@@ -690,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = 'auto';
   }
 
-  // Credit Card formatting listeners
+  
   cardNumberInput.addEventListener('input', (e) => {
     let value = e.target.value.replace(/\D/g, '');
     let formatted = '';
@@ -716,7 +713,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cardExpPreview.textContent = formatted || 'MM/AA';
   });
 
-  // Handle Checkout Purchase Complete
+  
   checkoutForm.addEventListener('submit', (e) => {
     e.preventDefault();
     
@@ -741,7 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const cartSubAmount = checkoutTotal.textContent;
       receiptTotal.textContent = cartSubAmount;
 
-      // Add to Library storage
+      
       const purchased = getPurchasedBooks();
       cart.forEach(item => {
         const alreadyOwns = purchased.find(p => p.id === item.id);
@@ -757,19 +754,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       localStorage.setItem('nebula_purchased', JSON.stringify(purchased));
 
-      // Reset cart
+      
       cart = [];
       saveCartToStorage();
       updateCartUI();
 
-      // Show Success State
+      
       checkoutGridFlow.classList.add('hidden');
       successScreen.classList.remove('hidden');
 
     }, 2000);
   });
 
-  // --- Library Modal Management ---
+  
 
   function getPurchasedBooks() {
     const stored = localStorage.getItem('nebula_purchased');
@@ -844,7 +841,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = 'auto';
   }
 
-  // --- About Modal Management ---
+  
 
   function openAbout() {
     aboutModalOverlay.classList.add('active');
@@ -856,7 +853,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.style.overflow = 'auto';
   }
 
-  // --- Toast Notification System ---
+  
   function showToast(message) {
     const toast = document.createElement('div');
     toast.className = 'toast-notification';

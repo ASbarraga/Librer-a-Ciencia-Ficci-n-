@@ -1,4 +1,4 @@
-// Base de datos curada de los mejores 200 libros de Ciencia Ficción
+
 const BOOKS_DATA = [
   {
     "id": 1,

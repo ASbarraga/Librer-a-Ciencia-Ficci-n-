@@ -1,37 +1,37 @@
-/* NAUTILUS - Virtual Literary Salon Stylesheet */
 
-/* --- CSS Variables & Nautilus Tokens --- */
+
+
 :root {
   --font-display: 'Playfair Display', 'Georgia', serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Nautilus Palette: Deep Ocean Navy, Charcoal & Elegant Gold/Brass */
-  --bg-deep: #080b0f;           /* Deepest dark slate */
-  --bg-sea: #0d121a;            /* Main background (deep navy-slate) */
-  --bg-card: #131a24;           /* Card background */
-  --bg-card-hover: #18212e;
-  --border-slate: #202b3c;      /* Fine slate borders */
-  --border-gold: #c29a53;       /* Gold/brass accent border */
   
-  /* Text Colors */
-  --text-primary: #f0f4f8;      /* Warm white */
-  --text-secondary: #8c9ba5;    /* Saturated slate gray */
-  --text-muted: #5c6c77;        /* Darker gray */
+  --bg-deep: #080b0f;           
+  --bg-sea: #0d121a;            
+  --bg-card: #131a24;           
+  --bg-card-hover: #18212e;
+  --border-slate: #202b3c;      
+  --border-gold: #c29a53;       
+  
+  
+  --text-primary: #f0f4f8;      
+  --text-secondary: #8c9ba5;    
+  --text-muted: #5c6c77;        
 
-  /* Gold & Brass Accents */
-  --gold-primary: #c29a53;      /* Classic brass/gold */
+  
+  --gold-primary: #c29a53;      
   --gold-hover: #dfb670;
   --gold-faded: rgba(194, 154, 83, 0.1);
   --gold-border: rgba(194, 154, 83, 0.3);
 
-  /* Layout and Styling */
+  
   --header-height: 90px;
   --max-width: 1000px;
-  --border-radius-sm: 2px;      /* Crisp, classic book-binding edges */
+  --border-radius-sm: 2px;      
   --transition-smooth: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* --- Base Reset & Typography --- */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -59,7 +59,7 @@ input, select, textarea, button {
   color: inherit;
 }
 
-/* Elegant Slate Scrollbar */
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -76,7 +76,7 @@ input, select, textarea, button {
   background: var(--gold-primary);
 }
 
-/* --- Header (Nautilus Navigation) --- */
+
 .app-header {
   width: 100%;
   height: var(--header-height);
@@ -103,7 +103,7 @@ input, select, textarea, button {
   padding-top: 16px;
 }
 
-/* Elegant Nautilus Branding */
+
 .logo {
   font-size: 24px;
   font-weight: 600;
@@ -163,7 +163,7 @@ input, select, textarea, button {
   border-radius: 1px;
 }
 
-/* Nautilus main navigation tabs */
+
 .nautilus-nav-tabs {
   display: flex;
   gap: 24px;
@@ -188,7 +188,7 @@ input, select, textarea, button {
   border-bottom-color: var(--gold-primary);
 }
 
-/* --- Subheader Store Bar (Slate Category Bar) --- */
+
 .store-subheader-bar {
   background: #0f151e;
   border-bottom: 1px solid var(--border-slate);
@@ -231,7 +231,7 @@ input, select, textarea, button {
   background: rgba(194, 154, 83, 0.05);
 }
 
-/* Search bar */
+
 .store-search-bar {
   position: relative;
   width: 220px;
@@ -264,7 +264,7 @@ input, select, textarea, button {
   pointer-events: none;
 }
 
-/* --- Hero Featured Showcase (Editorial Spotlight) --- */
+
 .hero-section {
   max-width: var(--max-width);
   margin: 30px auto;
@@ -355,7 +355,7 @@ input, select, textarea, button {
   color: var(--text-primary);
 }
 
-/* --- Nautilus Buttons --- */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -404,7 +404,7 @@ input, select, textarea, button {
   font-size: 13px;
 }
 
-/* --- Catalog Section --- */
+
 .main-content {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -464,7 +464,7 @@ input, select, textarea, button {
   text-transform: uppercase;
 }
 
-/* --- Books Grid --- */
+
 .books-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -472,7 +472,7 @@ input, select, textarea, button {
   margin-bottom: 40px;
 }
 
-/* --- Nautilus Editorial Book Card --- */
+
 .book-card {
   display: flex;
   flex-direction: column;
@@ -493,7 +493,7 @@ input, select, textarea, button {
 .book-cover-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 133%; /* 3:4 aspect ratio */
+  padding-top: 133%; 
   overflow: hidden;
   border-bottom: 1px solid var(--border-slate);
 }
@@ -508,7 +508,7 @@ input, select, textarea, button {
   background-position: center;
 }
 
-/* Category Tag on Card */
+
 .cover-tag {
   position: absolute;
   top: 8px;
@@ -524,7 +524,7 @@ input, select, textarea, button {
   border: 1px solid var(--gold-border);
 }
 
-/* Card details container */
+
 .book-meta {
   padding: 14px;
   flex-grow: 1;
@@ -561,7 +561,7 @@ input, select, textarea, button {
   padding-top: 8px;
 }
 
-/* Review status */
+
 .meta-rating {
   font-size: 11px;
   font-weight: 500;
@@ -571,7 +571,7 @@ input, select, textarea, button {
   color: var(--gold-primary);
 }
 
-/* Simple Price Tag */
+
 .price-block {
   display: flex;
   align-items: center;
@@ -595,7 +595,7 @@ input, select, textarea, button {
   color: var(--gold-primary);
 }
 
-/* --- Drawers & Modals Overlays (Clean & Editorial) --- */
+
 .drawer-overlay, .modal-overlay {
   position: fixed;
   top: 0;
@@ -613,7 +613,7 @@ input, select, textarea, button {
   pointer-events: auto;
 }
 
-/* Close buttons */
+
 .close-btn {
   background: transparent;
   border: none;
@@ -630,7 +630,7 @@ input, select, textarea, button {
   color: var(--gold-primary);
 }
 
-/* --- Shopping Cart Drawer --- */
+
 .cart-drawer {
   position: fixed;
   top: 0;
@@ -676,7 +676,7 @@ input, select, textarea, button {
   background: var(--bg-sea);
 }
 
-/* Cart Item card */
+
 .cart-item {
   display: flex;
   gap: 16px;
@@ -785,7 +785,7 @@ input, select, textarea, button {
   color: var(--gold-primary);
 }
 
-/* --- Nautilus Editorial Detail Modal --- */
+
 .modal-container {
   width: 100%;
   max-height: 90vh;
@@ -844,7 +844,7 @@ input, select, textarea, button {
   box-shadow: 0 6px 16px rgba(0,0,0,0.4);
 }
 
-/* Buy panel container */
+
 .detail-buy-panel {
   background: var(--bg-deep);
   border: 1px solid rgba(194, 154, 83, 0.15);
@@ -923,7 +923,7 @@ input, select, textarea, button {
   font-size: 13.5px;
 }
 
-/* --- Editorial Review Section --- */
+
 .detail-comments-section {
   border-top: 1px solid var(--border-slate);
   padding-top: 30px;
@@ -967,7 +967,7 @@ input, select, textarea, button {
   border-color: var(--gold-primary);
 }
 
-/* Clean recommendation selector */
+
 .steam-recommend-picker {
   display: flex;
   gap: 10px;
@@ -1020,7 +1020,7 @@ input, select, textarea, button {
   border-color: var(--gold-primary);
 }
 
-/* Reviews Feed */
+
 .comments-feed {
   display: flex;
   flex-direction: column;
@@ -1090,7 +1090,7 @@ input, select, textarea, button {
   white-space: pre-line;
 }
 
-/* --- Checkout / Payment Modal (Serious and Elegant) --- */
+
 .checkout-modal {
   max-width: 900px;
   padding: 0;
@@ -1118,7 +1118,7 @@ input, select, textarea, button {
   margin-bottom: 20px;
 }
 
-/* Card Visual Preview (Editorial Steel Blue look) */
+
 .card-display {
   width: 100%;
   max-width: 300px;
@@ -1163,7 +1163,7 @@ input, select, textarea, button {
   white-space: nowrap;
 }
 
-/* Billing Form inputs */
+
 .checkout-form {
   display: flex;
   flex-direction: column;
@@ -1270,7 +1270,7 @@ input, select, textarea, button {
   color: var(--gold-primary);
 }
 
-/* --- Nautilus Receipt screen --- */
+
 .success-screen {
   padding: 40px;
   text-align: center;
@@ -1383,7 +1383,7 @@ input, select, textarea, button {
   color: var(--gold-primary);
 }
 
-/* --- App Footer (Slate block) --- */
+
 .app-footer {
   background: var(--bg-deep);
   padding: 40px 24px;
@@ -1412,7 +1412,7 @@ input, select, textarea, button {
   color: var(--gold-primary);
 }
 
-/* --- Toast Notification (Gold theme) --- */
+
 .toast-notification {
   position: fixed;
   bottom: 24px;
@@ -1463,7 +1463,7 @@ input, select, textarea, button {
   border: 1px dashed var(--border-slate);
 }
 
-/* --- Responsive Adjustments --- */
+
 @media (max-width: 900px) {
   .hero-showcase {
     flex-direction: column;

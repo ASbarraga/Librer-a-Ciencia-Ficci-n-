@@ -4,22 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NAUTILUS - Librería Virtual de Ciencia Ficción</title>
-  <!-- Google Fonts (Playfair Display & Inter) -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <!-- Stylesheet -->
+  
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
-  <!-- Header (Nautilus Navigation Layout) -->
+  
   <header class="app-header">
     <div class="header-container">
       <div class="header-top">
         <div class="logo" id="logo-btn">
           <div class="logo-icon-container">
-            <!-- Nautilus compass / shell icon -->
+            
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width: 24px; height: 24px; margin-right: 4px;">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M16.2 7.8l-2 5.6-5.6 2 2-5.6 5.6-2z"></path>
@@ -52,7 +52,7 @@
     </div>
   </header>
 
-  <!-- Subheader Store Category Bar -->
+  
   <nav class="store-subheader-bar">
     <div class="subheader-container">
       <div class="store-tabs">
@@ -74,17 +74,17 @@
     </div>
   </nav>
 
-  <!-- Hero Section: Featured Editorial Spotlight -->
+  
   <section class="hero-section" id="hero-section">
     <div class="hero-showcase" id="hero-showcase-container">
-      <!-- Generated dynamically in JS -->
+      
     </div>
   </section>
 
-  <!-- Main Store Layout -->
+  
   <main class="main-content">
     
-    <!-- Controls (Sorting & Info) -->
+    
     <section class="controls-bar">
       <div class="catalog-info">
         <p id="books-counter">Colección curada de clásicos y obras maestras</p>
@@ -108,10 +108,10 @@
       </div>
     </section>
 
-    <!-- Books Grid (Store Catalog) -->
+    
     <section class="books-grid-container">
       <div class="books-grid" id="books-grid">
-        <!-- Rendered dynamically via JavaScript -->
+        
       </div>
       <div class="load-more-container">
         <button id="load-more-btn" class="btn btn-secondary">Cargar más obras</button>
@@ -120,7 +120,7 @@
 
   </main>
 
-  <!-- App Footer -->
+  
   <footer class="app-footer">
     <div class="footer-container">
       <p>&copy; 2026 Nautilus Books. Un espacio dedicado a la literatura especulativa de excelencia. Las portadas y marcas comerciales pertenecen a sus respectivos autores.</p>
@@ -133,7 +133,7 @@
     </div>
   </footer>
 
-  <!-- Shopping Cart Drawer (Right Side) -->
+  
   <div class="drawer-overlay" id="cart-drawer-overlay"></div>
   <aside class="cart-drawer" id="cart-drawer">
     <div class="drawer-header">
@@ -147,7 +147,7 @@
     </div>
     
     <div class="drawer-body" id="cart-items-container">
-      <!-- Cart items rendered dynamically -->
+      
     </div>
 
     <div class="drawer-footer">
@@ -169,7 +169,7 @@
     </div>
   </aside>
 
-  <!-- Book Detail Modal -->
+  
   <div class="modal-overlay" id="detail-modal-overlay">
     <div class="modal-container detail-modal">
       <div class="detail-modal-header">
@@ -185,7 +185,7 @@
       <div class="detail-modal-body">
         <div class="detail-modal-grid">
           
-          <!-- Left: Cover Image -->
+          
           <div class="detail-cover-container">
             <div class="detail-cover" id="detail-cover-img">
               <div class="detail-cover-text" style="display: none;">
@@ -195,7 +195,7 @@
             </div>
           </div>
 
-          <!-- Right: Details & Metadata -->
+          
           <div class="detail-info-container">
             <span class="detail-category" id="detail-category">CATEGORÍA</span>
             
@@ -221,7 +221,7 @@
 
         </div>
 
-        <!-- Buy panel bar -->
+        
         <div class="detail-buy-panel">
           <h3>Adquirir copia digital de <span id="detail-buy-title">Título del Libro</span></h3>
           <div class="detail-buy-actions">
@@ -230,21 +230,21 @@
           </div>
         </div>
 
-        <!-- Divider -->
+        
         <div style="height: 1px; background: var(--border-slate); margin: 35px 0;"></div>
 
-        <!-- Nautilus Reviews Section -->
+        
         <div class="detail-comments-section">
           <h3>Reseñas e Impresiones de los Lectores</h3>
           
-          <!-- Write Review Form -->
+          
           <form class="comment-form" id="comment-form">
             <h4>¿Recomiendas esta lectura?</h4>
             
             <div class="form-row">
               <input type="text" id="comment-name" placeholder="Tu nombre o pseudónimo" required>
               
-              <!-- recommend picker -->
+              
               <div class="steam-recommend-picker" id="recommend-picker">
                 <button type="button" class="recommend-btn selected" data-recommend="yes">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -265,9 +265,9 @@
             <button type="submit" class="btn btn-secondary">Publicar reseña</button>
           </form>
 
-          <!-- Reviews Feed -->
+          
           <div class="comments-feed" id="comments-feed">
-            <!-- Dynamic comments rendered in JS -->
+            
           </div>
         </div>
 
@@ -275,7 +275,7 @@
     </div>
   </div>
 
-  <!-- Checkout / Payment Modal -->
+  
   <div class="modal-overlay" id="checkout-modal-overlay">
     <div class="modal-container checkout-modal">
       <div class="detail-modal-header">
@@ -290,12 +290,12 @@
 
       <div class="checkout-grid" id="checkout-grid-flow">
         
-        <!-- Payment details form -->
+        
         <div class="payment-form-section">
           <h2>Información de Facturación</h2>
           <p class="section-subtitle">Introduce los detalles de tu tarjeta bancaria para autorizar la orden</p>
           
-          <!-- Credit card visual preview -->
+          
           <div class="card-display">
             <div class="card-chip"></div>
             <div class="card-number-display" id="card-num-preview">•••• •••• •••• ••••</div>
@@ -311,7 +311,7 @@
             </div>
           </div>
 
-          <!-- Billing Info Form -->
+          
           <form class="checkout-form" id="checkout-form">
             <div class="form-group">
               <label for="card-number">Número de tarjeta de crédito</label>
@@ -337,11 +337,11 @@
           </form>
         </div>
 
-        <!-- Order summary sidebar -->
+        
         <div class="order-summary-section">
           <h3>Resumen del Pedido</h3>
           <div class="summary-items" id="checkout-items-list">
-            <!-- Rendered in JS -->
+            
           </div>
           <div class="summary-totals">
             <div class="summary-row">
@@ -361,7 +361,7 @@
 
       </div>
 
-      <!-- Success Receipt Screen (Nautilus Digital Invoice) -->
+      
       <div class="success-screen hidden" id="success-screen">
         <div class="success-icon-container">
           <svg class="success-checkmark" viewBox="0 0 52 52">
@@ -372,7 +372,7 @@
         <h2>¡Adquisición Completada!</h2>
         <p class="success-text">La transacción se ha procesado con éxito en los servidores de Nautilus. Las copias digitales ya se encuentran disponibles en tu biblioteca virtual.</p>
         
-        <!-- Invoice card -->
+        
         <div class="digital-receipt">
           <h3>Comprobante Nautilus Digital</h3>
           <div class="receipt-row">
@@ -400,7 +400,7 @@
     </div>
   </div>
 
-  <!-- Library Section (Biblioteca) -->
+  
   <div class="modal-overlay" id="library-modal-overlay">
     <div class="modal-container detail-modal" style="max-width: 800px;">
       <div class="detail-modal-header">
@@ -419,13 +419,13 @@
           </p>
         </div>
         <div class="books-grid" id="library-books-grid" style="display: none;">
-          <!-- Purchased books listed here -->
+          
         </div>
       </div>
     </div>
   </div>
 
-  <!-- About Section Modal (Nosotros) -->
+  
   <div class="modal-overlay" id="about-modal-overlay">
     <div class="modal-container detail-modal" style="max-width: 600px;">
       <div class="detail-modal-header">
@@ -452,7 +452,7 @@
     </div>
   </div>
 
-  <!-- Script links -->
+  
   <script src="./books-data.js"></script>
   <script src="./app.js"></script>
 </body>
